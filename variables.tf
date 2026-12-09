@@ -51,6 +51,11 @@ Optional:
     - threat_intelligence_allowlist (block):
         - fqdns (optional)
         - ip_addresses (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - read (optional)
+        - update (optional)
     - tls_certificate (block):
         - key_vault_secret_id (required)
         - name (required)
@@ -113,6 +118,12 @@ EOT
     threat_intelligence_allowlist = optional(object({
       fqdns        = optional(set(string))
       ip_addresses = optional(set(string))
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      read   = optional(string)
+      update = optional(string)
     }))
     tls_certificate = optional(object({
       key_vault_secret_id = string

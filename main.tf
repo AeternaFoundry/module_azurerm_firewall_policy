@@ -92,6 +92,16 @@ resource "azurerm_firewall_policy" "firewall_policies" {
     }
   }
 
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
+
   dynamic "tls_certificate" {
     for_each = each.value.tls_certificate != null ? [each.value.tls_certificate] : []
     content {
